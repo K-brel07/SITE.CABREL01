@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fr">
+<body>
+  <script>
+    const notes = [];
+    let note;
+    while (true) {
+      note = prompt("Note de l'étudiant (laisser vide pour finir)");
+      if (note === "" || note === null) break;
+      notes.push(Number(note));
+    }
+    const moy = notes.reduce((a, b) => a + b, 0) / notes.length;
+    alert("Moyenne = " + moy.toFixed(2));
+  </script>
+</body>
+</html>

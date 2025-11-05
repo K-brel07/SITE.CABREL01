@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>X-BRELfashionCar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="image.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-black px-3">
+  <div class="container-fluid">
+
+    <!-- Logo / nom -->
+    <a class="navbar-brand text-white" href="#">
+       <img src="image.png" alt="X-BRELfashionCar" height="30" class="me-2">
+        X-BRELfashionCar
+        </a>
+
+    <!-- Bouton burger (visible uniquement petit écran) -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Liens du menu (visibles en ligne dès lg) -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link text-white" href="#">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#">Modèles</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#">Contact</a></li>
+      </ul>
+    </div>
+
+  </div>
+</nav>
+ 
+  <!-- Carrousel centré -->
+  <section class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div id="carVoitures" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80" class="d-block w-100" alt="Voiture 1">
+        </div>
+        <div class="carousel-item">
+            <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1200&q=80" class="d-block w-100" alt="Voiture 2">
+        </div>
+        <div class="carousel-item">
+            <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1200&q=80" class="d-block w-100" alt="Voiture 3">
+        </div>
+            </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#carVoitures" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carVoitures" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grille de cards -->
+  <section class="container mb-5">
+    <div class="row g-4" id="cardGrid">
+      <!-- Les cards seront générées ici -->
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+ <script>
+  const voitures = [
+    { nom: "Ford Mustang", desc: "Coupé sport 2020, moteur V8", img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=400&q=80" },
+    { nom: "Tesla Model S", desc: "Berline électrique 2022, autonomie 600 km", img: "https://images.unsplash.com/photo-1536700503339-1e4b06520771?auto=format&fit=crop&w=400&q=80" },
+    { nom: "BMW M3", desc: "Sedan sport 2021, 480 ch", img: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=400&q=80" },
+    { nom: "Audi RS6", desc: "Break performant 2022, 4.0 V8", img: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=400&q=80" },
+    { nom: "Porsche 911", desc: "Coupé iconique 2021, moteur flat-6", img: "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=400&q=80" },
+    { nom: "Mercedes-AMG GT", desc: "Supercar 2020, 523 ch", img: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=400&q=80" },
+    { nom: "Lamborghini Huracán", desc: "Voiture de sport 2022, 610 ch", img: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=400&q=80" },
+    { nom: "Ferrari F8", desc: "Coupé italien 2021, 720 ch", img: "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=400&q=80" },
+    { nom: "Nissan GT-R", desc: "Sportive japonaise 2020, 570 ch", img: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=400&q=80" },
+    { nom: "Chevrolet Camaro", desc: "Muscle car 2021, 455 ch", img: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=400&q=80" },
+    { nom: "Volkswagen Golf R", desc: "Compact sport 2022, 320 ch", img: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=400&q=80" },
+    { nom: "Subaru WRX STI", desc: "Sedan rallye 2021, 400 ch", img: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=400&q=80" }
+  ];
+
+  const grid = document.getElementById('cardGrid');
+  voitures.forEach(v => {
+    grid.innerHTML += `
+      <div class="col-sm-6 col-md-4 col-lg-3">
+        <div class="card h-100">
+          <img src="${v.img}" class="card-img-top" alt="${v.nom}">
+          <div class="card-body">
+            <h6 class="card-title mb-1">${v.nom}</h6>
+            <p class="card-text small text-muted">${v.desc}</p>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+</script>
+<footer class="bg-light text-center py-3 mt-5 border-top">
+  <small class="text-muted">&copy; <em>2025 X-BRELfashionCar – Tous droits réservés</em><br><strong>DJINKEU CABREL</strong> </small>
+</footer>
+</body>
+</html>

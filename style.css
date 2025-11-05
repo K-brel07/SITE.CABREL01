@@ -1,0 +1,52 @@
+body {
+  background-color: #f8f9fa;
+}
+
+.carousel img {
+  object-fit: cover;
+  height: 400px;
+  border-radius: 8px;
+}
+
+.card {
+  border: none;
+  box-shadow: 0 0 6px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+.navbar-brand img {
+  height: 28px;   /* ajuste selon ton logo */
+  width: auto;
+  object-fit: contain;
+}
+/* 1. Fond global noir */
+body {
+  background: #302f2f;
+  color: #fff;
+}
+
+/* 2. Navbar noire */
+.navbar {
+  background-color: #2f2e2e !important;
+  border-bottom: 1px solid #f2eded;
+}
+
+/* 3. Cards & carrousel : fond blanc + bords blancs au survol */
+#cardGrid .card,
+.carousel-inner {
+  background: #fff;
+  transition: border .25s ease;
+  border: 2px solid transparent;
+}
+#cardGrid .card:hover,
+.carousel-inner:hover {
+  border-color: #fff;
+}
+/* Nom du site en blanc */
+.navbar-brand,
+.navbar-nav .nav-link {
+  color: #fff !important;
+}
